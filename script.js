@@ -207,7 +207,7 @@ $("expenseForm").addEventListener("submit", async(event) => {
   }
 
   try {
-  const response = await fetch("http://127.0.0.1:5000/api/expenses", {
+  const response = await fetch("https://cashflow2-aeov.vercel.app/api/expenses", {
     method: "POST",
     credentials: "include",
     headers: {
@@ -254,7 +254,7 @@ async function deleteExpense(id) {
   if (expense.mongoId) {
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/api/expenses/${expense.mongoId}`,
+        `https://cashflow2-aeov.vercel.app/api/expenses/${expense.mongoId}`,
         {
           method: "DELETE",
           credentials: "include"
@@ -847,7 +847,7 @@ $("clearData").addEventListener("click", () => {
 
 async function loadMongoExpenses() {
   try {
-    const response = await fetch("http://127.0.0.1:5000/api/expenses", {
+    const response = await fetch("https://cashflow2-aeov.vercel.app/api/expenses", {
     credentials: "include"
 });
 
@@ -949,9 +949,9 @@ profileMenu.addEventListener("click", (event) => {
     case "help":
       alert("Welcome to CashFlow Support! Your financial records are saved in this browser.");
       break;
-      
+
       case "logout":
-    fetch("http://127.0.0.1:5000/api/auth/logout", {
+    fetch("https://cashflow2-aeov.vercel.app/api/auth/logout", {
         method: "POST",
         credentials: "include"
     })
