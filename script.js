@@ -1,7 +1,7 @@
 
 const $ = (id) => document.getElementById(id);
 
-const STORAGE_KEY = "cashflow_app_v2";
+const STORAGE_KEY = `cashflow_app_v2_${localStorage.getItem("cashflow_user_id")}`;
 
 function localMonth() {
   const now = new Date();
@@ -207,8 +207,9 @@ $("expenseForm").addEventListener("submit", async(event) => {
   }
 
   try {
-  const response = await fetch("http://localhost:5000/api/expenses", {
+  const response = await fetch("http://127.0.0.1:5000/api/expenses", {
     method: "POST",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json"
     },
@@ -253,9 +254,10 @@ async function deleteExpense(id) {
   if (expense.mongoId) {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/expenses/${expense.mongoId}`,
+        `http://127.0.0.1:5000/api/expenses/${expense.mongoId}`,
         {
-          method: "DELETE"
+          method: "DELETE",
+          credentials: "include"
         }
       );
 
@@ -845,7 +847,9 @@ $("clearData").addEventListener("click", () => {
 
 async function loadMongoExpenses() {
   try {
-    const response = await fetch("http://localhost:5000/api/expenses");
+    const response = await fetch("http://127.0.0.1:5000/api/expenses", {
+    credentials: "include"
+});
 
     if (!response.ok) {
       throw new Error("Failed to fetch expenses");
@@ -945,6 +949,25 @@ profileMenu.addEventListener("click", (event) => {
     case "help":
       alert("Welcome to CashFlow Support! Your financial records are saved in this browser.");
       break;
+      
+      case "logout":
+    fetch("http://127.0.0.1:5000/api/auth/logout", {
+        method: "POST",
+        credentials: "include"
+    })
+    .then((response) => {
+        if (!response.ok) {
+            throw new Error("Logout failed");
+        }
+
+        localStorage.removeItem("cashflow_user_id");
+        window.location.replace("auth.html");
+    })
+    .catch((error) => {
+        console.error("Logout error:", error);
+        alert("Could not log out. Please try again.");
+    });
+    break;
 
     case "clear":
       $("clearData").click();
