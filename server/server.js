@@ -13,7 +13,10 @@ const app = express();
 
 // Middleware
 app.use(cors({
-    origin: "http://127.0.0.1:5500",
+    origin: [
+        "http://127.0.0.1:5500",
+        "https://cashflow1-frontend-i5pgjmzcu-yashikayashika824-1545s-projects.vercel.app"
+    ],
     credentials: true
 }));
 
