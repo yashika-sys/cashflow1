@@ -14,7 +14,8 @@ const app = express();
 // Middleware
 const allowedOrigins = [
     "http://127.0.0.1:5500",
-    "https://cashflow1-frontend-i5pgjmzcu-yashikayashika824-1545s-projects.vercel.app",
+    "https://cashflow1-frontend-i5pgjmzcu-yashika824-1545s-projects.vercel.app",
+    "https://cashflow1-frontend-m6lntw0lq-yashika824-1545s-projects.vercel.app",
     "https://cashflow1-frontend.vercel.app"
 ];
 
