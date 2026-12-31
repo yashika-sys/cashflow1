@@ -7,7 +7,7 @@ const signupForm = document.getElementById("signupForm");
 
 const authMessage = document.getElementById("authMessage");
 
-const API_URL = "https://cashflow2-aeov.vercel.app/api/auth";
+const API_URL = "/api/auth";
 
 // Switch to Login
 loginTab.addEventListener("click", () => {

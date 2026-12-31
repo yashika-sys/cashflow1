@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://cashflow2-aeov.vercel.app/api/:path*"
+    }
+  ]
+}
