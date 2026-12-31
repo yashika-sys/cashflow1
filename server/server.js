@@ -12,12 +12,19 @@ const authMiddleware = require("./middleware/authMiddleware");
 const app = express();
 
 // Middleware
-const allowedOrigins = [
-    "http://127.0.0.1:5500",
-    "https://cashflow1-frontend-i5pgjmzcu-yashika824-1545s-projects.vercel.app",
-    "https://cashflow1-frontend-m6lntw0lq-yashika824-1545s-projects.vercel.app",
-    "https://cashflow1-frontend.vercel.app"
-];
+app.use(cors({
+    origin: function (origin, callback) {
+        const isVercelPreview = origin && 
+            /^https:\/\/cashflow1-frontend-[a-z0-9]+-yashikayashika824-1545s-projects\.vercel\.app$/.test(origin);
+
+        if (!origin || allowedOrigins.includes(origin) || isVercelPreview) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    credentials: true
+}));
 
 app.use(cors({
     origin: function (origin, callback) {
